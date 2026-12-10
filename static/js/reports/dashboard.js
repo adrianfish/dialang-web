@@ -87,6 +87,19 @@ fetch(url)
           }
         ]
       },
+      options: {
+        plugins: {
+          datalabels: {
+            color: '#fff',
+            formatter: (value, context) => {
+              const total = context.dataset.data.reduce((sum, val) => sum + val, 0);
+              const pct = total ? ((value / total) * 100).toFixed(1) : 0;
+              return `${pct}%`;
+            }
+          }
+        },
+      },
+      plugins: [ ChartDataLabels ]
     }
   );
 

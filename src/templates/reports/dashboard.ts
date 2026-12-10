@@ -2,6 +2,7 @@ export const dashboardTemplate = `
 <html>
   <head>
     <script src="/lib/chart.umd.min.js"></script>
+    <script src="/lib/chartjs-plugin-datalabels.min.js"></script>
     <link rel="stylesheet" type="text/css" href="/css/dialang-reports.css" media="all"/>
   </head>
   <body>

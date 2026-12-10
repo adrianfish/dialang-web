@@ -8,7 +8,10 @@ export function setSessionId(c: Context): string {
 
   const sessionId = crypto.randomUUID();
   const maxAge = 8 * 60 * 60 * 1000;
-  setCookie(c, "dialang", sessionId, { maxAge, sameSite: "None", secure: true, httpOnly: true } );
+
+  let options = { maxAge, sameSite: "None" };
+  if (c.req.url.startsWith("https:")) options = { ...options, secure: true, httpOnly: true };
+  setCookie(c, "dialang", sessionId, options );
   return sessionId;
 }
 
